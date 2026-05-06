@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ENIT_EventPlatform.Models.Event>
+@{
+    ViewData["Title"] = "Événements";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="page-hero-tag">Événements</span>
+        <h1 class="page-hero-title">Tous les événements ENIT</h1>
+        <p class="page-hero-subtitle">Retrouvez les rendez-vous clés, conférences et activités organisées par les départements et clubs.</p>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var eventItem in Model)
+            {
+                <div class="col-md-6">
+                    <div class="event-tile h-100">
+                        <div class="event-tile-header">
+                            <span>@eventItem.Month</span>
+                            <span class="event-tile-dept">@eventItem.Department?.Code</span>
+                        </div>
+                        <h5>@eventItem.Title</h5>
+                        <p>@eventItem.Description</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-building"></i> @eventItem.Department?.Name</span>
+                            <span><i class="fas fa-map-marker-alt"></i> @eventItem.Location</span>
+                            <span><i class="fas fa-calendar"></i> @eventItem.StartDate.ToString("dd/MM/yyyy")</span>
+                        </div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a href="@Url.Action("EventDetails", new { id = eventItem.Id })" class="event-link">Voir détails</a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

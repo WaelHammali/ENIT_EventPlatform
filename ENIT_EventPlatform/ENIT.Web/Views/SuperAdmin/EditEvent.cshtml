@@ -1,0 +1,142 @@
+﻿@using ENIT_EventPlatform.Enums
+@model ENIT_EventPlatform.Models.Event
+
+@{
+    ViewData["Title"] = "Modifier un événement";
+    var departments = ViewBag.Departments as List<ENIT_EventPlatform.Models.Department>;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .form-container { max-width: 860px; margin: 0 auto; padding: 2rem; }
+        .form-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 1.5rem; overflow: hidden; }
+        .form-card-header { background: #f8fafc; padding: 1rem 1.5rem; border-bottom: 1px solid #eef2f7; font-weight: 700; }
+        .form-card-body { padding: 1.5rem; }
+        .form-control, .form-select { border-radius: 8px; border: 1px solid #e0e6ed; padding: 0.6rem 0.75rem; }
+        .btn-cyan { background: #00C2FF; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; }
+        .btn-secondary { background: #eef2f7; color: #1e3c72; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; }
+        .section-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #00C2FF; }
+        .section-heading { font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+
+<div style="background:#f8fafc;min-height:calc(100vh - 62px);padding:2rem 0;">
+    <div class="form-container">
+
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="SuperAdmin" asp-action="Dashboard" style="text-decoration:none;">Super Admin</a></li>
+                <li class="breadcrumb-item active">Modifier événement</li>
+            </ol>
+        </nav>
+
+        <div class="mb-4">
+            <span class="section-tag">✧ Modification</span>
+            <h1 class="section-heading">Modifier l'événement</h1>
+            <p style="color:#6c757d;">Modifiez les informations de l'événement.</p>
+        </div>
+
+        <form asp-action="EditEvent" method="post">
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-info-circle me-2" style="color:#00C2FF;"></i> Informations générales
+                </div>
+                <div class="form-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label asp-for="Title" class="form-label">Titre *</label>
+                            <input asp-for="Title" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Département *</label>
+                            <select name="selectedDepartmentId" class="form-select" required>
+                                @foreach (var dept in departments)
+                                {
+                                    if (dept.Id == Model.DepartmentId)
+                                    {
+                                        <option value="@dept.Id" selected>@dept.Name (@dept.Code)</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@dept.Id">@dept.Name (@dept.Code)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Subtitle" class="form-label">Sous-titre</label>
+                            <input asp-for="Subtitle" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label">Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-calendar-alt me-2" style="color:#00C2FF;"></i> Dates & Lieu
+                </div>
+                <div class="form-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="StartDate" class="form-label">Début *</label>
+                            <input asp-for="StartDate" class="form-control" type="datetime-local" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="EndDate" class="form-label">Fin *</label>
+                            <input asp-for="EndDate" class="form-control" type="datetime-local" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="RegistrationDeadline" class="form-label">Date limite inscription *</label>
+                            <input asp-for="RegistrationDeadline" class="form-control" type="datetime-local" required />
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Location" class="form-label">Lieu *</label>
+                            <input asp-for="Location" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Month" class="form-label">Mois (pour affichage)</label>
+                            <input asp-for="Month" class="form-control" placeholder="Ex: OCTOBRE" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-sliders-h me-2" style="color:#00C2FF;"></i> Paramètres
+                </div>
+                <div class="form-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="MaxParticipants" class="form-label">Capacité max *</label>
+                            <input asp-for="MaxParticipants" class="form-control" type="number" min="1" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Type" class="form-label">Type d'événement</label>
+                            <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<EventType>()"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+                <a asp-action="Dashboard" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-cyan">
+                    <i class="fas fa-save me-1"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+﻿@model ENIT_EventPlatform.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+    int fillPct = Model.MaxParticipants > 0
+        ? Math.Min(100, Model.CurrentParticipants * 100 / Model.MaxParticipants)
+        : 0;
+}
+
+<!-- Hero banner -->
+<div class="event-detail-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb" style="background:transparent;padding:0;">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Action("Dashboard")" style="color:rgba(255,255,255,0.5);text-decoration:none;">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item" style="color:rgba(255,255,255,0.35);">
+                    @Model.Department?.Code
+                </li>
+                <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.75);">@Model.Title</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-start gap-3 mb-3">
+            <!-- Status chip -->
+            @if (Model.IsUpcoming)
+            {
+                <span class="event-status-chip upcoming"><i class="fas fa-circle fa-xs"></i> À venir</span>
+            }
+            else if (Model.IsOngoing)
+            {
+                <span class="event-status-chip ongoing"><i class="fas fa-circle fa-xs"></i> En cours</span>
+            }
+            else
+            {
+                <span class="event-status-chip past">Terminé</span>
+            }
+
+            @if (Model.IsFull)
+            {
+                <span class="event-status-chip" style="background:rgba(255,92,122,0.2);color:#FF5C7A;">
+                    <i class="fas fa-ban fa-xs"></i> Complet
+                </span>
+            }
+        </div>
+
+        <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,4vw,2.5rem);color:#fff;margin-bottom:0.4rem;letter-spacing:-0.03em;">
+            @Model.Title
+        </h1>
+        @if (!string.IsNullOrEmpty(Model.Subtitle))
+        {
+            <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;margin-bottom:0.75rem;">@Model.Subtitle</p>
+        }
+
+        <!-- Department badge -->
+        <span style="display:inline-block;background:rgba(0,194,255,0.12);border:1px solid rgba(0,194,255,0.2);color:#00C2FF;font-family:'Syne',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.1em;padding:0.25rem 0.75rem;border-radius:6px;">
+            @Model.Department?.Name
+        </span>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="container py-4">
+    <div class="row g-4">
+
+        <!-- Main content -->
+        <div class="col-lg-8">
+
+            <!-- Description card -->
+            <div class="card mb-4" style="border:none;box-shadow:var(--shadow-sm);">
+                <div class="card-body" style="padding:2rem;">
+                    <h5 style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">
+                        À propos de l'événement
+                    </h5>
+                    <p style="line-height:1.8;color:var(--text);font-size:0.95rem;">@Model.Description</p>
+
+                    <div class="row g-3 mt-2">
+                        <div class="col-sm-6">
+                            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--text-muted);">
+                                <span style="width:32px;height:32px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-play-circle" style="color:var(--cyan-dim);font-size:0.8rem;"></i>
+                                </span>
+                                <div>
+                                    <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);">Début</div>
+                                    <div style="color:var(--text);font-weight:500;">@Model.StartDate.ToString("dd/MM/yyyy HH:mm")</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--text-muted);">
+                                <span style="width:32px;height:32px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-stop-circle" style="color:var(--text-muted);font-size:0.8rem;"></i>
+                                </span>
+                                <div>
+                                    <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);">Fin</div>
+                                    <div style="color:var(--text);font-weight:500;">@Model.EndDate.ToString("dd/MM/yyyy HH:mm")</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--text-muted);">
+                                <span style="width:32px;height:32px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-map-marker-alt" style="color:var(--danger);font-size:0.8rem;"></i>
+                                </span>
+                                <div>
+                                    <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);">Lieu</div>
+                                    <div style="color:var(--text);font-weight:500;">@Model.Location</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--text-muted);">
+                                <span style="width:32px;height:32px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-users" style="color:var(--success);font-size:0.8rem;"></i>
+                                </span>
+                                <div>
+                                    <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);">Participants</div>
+                                    <div style="color:var(--text);font-weight:500;">@Model.CurrentParticipants / @Model.MaxParticipants</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration action -->
+            @if (ViewBag.CanParticipate && !ViewBag.IsRegistered && !Model.IsPast && !Model.IsFull)
+            {
+                <div class="card" style="border:2px solid rgba(0,196,140,0.2);box-shadow:none;">
+                    <div class="card-body d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">
+                                Prêt à participer ?
+                            </p>
+                            <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">
+                                Inscription disponible jusqu'au @Model.RegistrationDeadline.ToString("dd/MM/yyyy")
+                            </p>
+                        </div>
+                        <form asp-action="Register" method="post" style="flex-shrink:0;">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check-circle me-1"></i>S'inscrire
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else if (ViewBag.IsRegistered)
+            {
+                <div class="alert alert-success d-flex align-items-center gap-2">
+                    <i class="fas fa-check-circle" style="font-size:1.1rem;color:var(--success);flex-shrink:0;"></i>
+                    <div>
+                        <strong>Vous êtes inscrit à cet événement.</strong>
+                        <p style="margin:0;font-size:0.82rem;">Votre place est confirmée.</p>
+                    </div>
+                </div>
+            }
+            else if (!ViewBag.CanParticipate && User.Identity.IsAuthenticated)
+            {
+                <div class="alert alert-warning d-flex align-items-center gap-2">
+                    <i class="fas fa-info-circle" style="font-size:1.1rem;color:var(--warning);flex-shrink:0;"></i>
+                    <div>
+                        Cet événement est réservé aux étudiants du département organisateur.
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Sidebar info -->
+        <div class="col-lg-4">
+            <div class="card" style="border:none;box-shadow:var(--shadow-sm);">
+                <div class="card-header" style="background:var(--surface);border-bottom:1px solid var(--border-light);">
+                    <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;">
+                        Informations pratiques
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+
+                        <div>
+                            <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:0.3rem;">Organisé par</p>
+                            <p style="font-weight:600;color:var(--text);margin:0;">@Model.Department?.Name</p>
+                        </div>
+
+                        <div>
+                            <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:0.3rem;">Date limite d'inscription</p>
+                            <p style="font-weight:600;color:var(--text);margin:0;">@Model.RegistrationDeadline.ToString("dd/MM/yyyy")</p>
+                        </div>
+
+                        <div>
+                            <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:0.5rem;">Remplissage</p>
+                            <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem;">
+                                <span style="color:var(--text);">@Model.CurrentParticipants inscrits</span>
+                                <span style="color:var(--text-muted);">@Model.MaxParticipants max</span>
+                            </div>
+                            <div style="height:6px;background:var(--surface);border-radius:3px;overflow:hidden;">
+                                <div style="height:100%;border-radius:3px;background:@(fillPct >= 90 ? "var(--danger)" : fillPct >= 70 ? "var(--warning)" : "var(--cyan)");width:@fillPct%;transition:width 1s ease;"></div>
+                            </div>
+                            <p style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;margin-bottom:0;">@fillPct% des places occupées</p>
+                        </div>
+
+                        @if (Model.IsFull)
+                        {
+                            <div style="background:rgba(255,92,122,0.08);border:1px solid rgba(255,92,122,0.2);border-radius:8px;padding:0.75rem;font-size:0.82rem;color:#CC2244;text-align:center;font-weight:600;">
+                                <i class="fas fa-ban me-1"></i>Événement complet
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

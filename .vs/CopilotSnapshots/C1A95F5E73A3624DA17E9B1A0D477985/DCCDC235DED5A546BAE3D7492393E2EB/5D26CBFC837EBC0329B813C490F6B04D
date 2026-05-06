@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ENIT_EventPlatform.Models.Event>
+@{
+    ViewData["Title"] = "Découvrir";
+}
+
+<div class="container py-5">
+    <h1 class="display-5 text-center mb-5">Activités des autres départements</h1>
+    <div class="row g-4">
+        @foreach (var eventItem in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="card-title text-primary">@eventItem.Title</h5>
+                            <span class="badge bg-info">@eventItem.Department?.Code</span>
+                        </div>
+                        <p class="card-text small">@eventItem.Description</p>
+                        <p class="text-muted small">
+                            <i class="fas fa-map-marker-alt"></i> @eventItem.Location<br />
+                            <i class="fas fa-calendar"></i> @eventItem.StartDate.ToString("dd/MM/yyyy")
+                        </p>
+                        <a href="@Url.Action("EventDetails", new { id = eventItem.Id })" class="btn btn-sm btn-outline-primary">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

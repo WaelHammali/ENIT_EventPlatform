@@ -1,0 +1,248 @@
+﻿@{
+    ViewData["Title"] = "Accueil - ENIT";
+}
+
+<!-- Section HERO -->
+<section class="hero-section text-white text-center" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 100px 0;">
+    <div class="container">
+        <h1 class="display-3 fw-bold">ENIT</h1>
+        <p class="lead">Université de Tunis El Manar</p>
+        <p class="mb-4">Fondée en 1968 - L'excellence en ingénierie depuis plus d'un demi-siècle.</p>
+        <p class="mb-4">L'École Nationale d'Ingénieurs de Tunis est la plus ancienne et la plus prestigieuse école d'ingénieurs du pays. Nous formons les leaders technologiques de demain.</p>
+        
+    </div>
+</section>
+
+<!-- Section statistiques -->
+<section class="stats-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="counter-card">
+                    <i class="fas fa-building fa-3x text-primary mb-3"></i>
+                    <h3>5</h3>
+                    <p>Départements</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="counter-card">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h3>18+</h3>
+                    <p>Clubs Actifs</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="counter-card">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h3>10k+</h3>
+                    <p>Alumni</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Formation - 5 Départements -->
+<section class="departments-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5">FORMATION ACADÉMIQUE</h2>
+            <h3 class="text-primary">Nos 5 Départements Indépendants</h3>
+            <p class="lead">L'ENIT offre une formation d'ingénieur rigoureuse et polyvalente, structurée autour de cinq départements d'excellence pour répondre aux défis technologiques actuels.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-hard-hat fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Génie Civil</h5>
+                        <p class="card-text text-muted">Conception, construction et réhabilitation des infrastructures et ouvrages d'art.</p>
+                        <span class="badge bg-primary">GC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Génie Électrique</h5>
+                        <p class="card-text text-muted">Systèmes électriques, automatismes, électronique et énergies renouvelables.</p>
+                        <span class="badge bg-primary">GE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-industry fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Génie Industriel</h5>
+                        <p class="card-text text-muted">Optimisation des systèmes complexes, logistique et gestion de production.</p>
+                        <span class="badge bg-primary">GI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Génie Mécanique</h5>
+                        <p class="card-text text-muted">Conception mécanique, matériaux, thermodynamique et procédés de fabrication.</p>
+                        <span class="badge bg-primary">GM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Technologies de l'information</h5>
+                        <p class="card-text text-muted">Informatique, télécommunications, réseaux et développement logiciel.</p>
+                        <span class="badge bg-primary">IT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Agenda / Événements -->
+<!-- ═══════════════════════════════════════════════
+     EVENTS / AGENDA - DYNAMIQUE DEPUIS LA BASE
+     ═══════════════════════════════════════════════ -->
+<section style="background:var(--surface);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">Calendrier</span>
+            <h2 class="section-heading">Agenda ENIT</h2>
+            <p class="section-sub">Les événements majeurs de l'année académique.</p>
+        </div>
+
+        @if (ViewBag.Events != null && ViewBag.Events.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var eventItem in ViewBag.Events)
+                {
+                    <div class="col-md-6">
+                        <div class="event-card h-100">
+                            <div class="event-card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <span class="event-card-month">@(eventItem.Month ?? eventItem.StartDate.ToString("MMMM").ToUpper())</span>
+                                </div>
+                                <h5 class="event-card-title">@eventItem.Title</h5>
+                                <p class="event-card-desc">@(eventItem.Description?.Length > 120 ? eventItem.Description.Substring(0, 120) + "..." : eventItem.Description)</p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span style="font-size:0.7rem;color:var(--text-muted);">
+                                        <i class="fas fa-building me-1"></i>@eventItem.Department?.Code
+                                    </span>
+                                    <a href="/Identity/Account/Login" class="btn btn-primary btn-sm">
+                                        En savoir plus <i class="fas fa-arrow-right fa-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-calendar-alt fa-3x" style="color:var(--text-muted);opacity:0.3;"></i>
+                <p class="mt-3" style="color:var(--text-muted);">Aucun événement programmé pour le moment.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Section Vie Associative -->
+<section class="clubs-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5">VIE ASSOCIATIVE</h2>
+            <p class="lead">Une vie étudiante vibrante</p>
+            <p>L'ENIT comporte plusieurs clubs offrant un savoir-faire particulier, du développement technique à l'épanouissement culturel.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-rocket fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Club AEROSPACE</h6>
+                        <span class="badge bg-secondary">TECH</span>
+                        <p class="small text-muted mt-2">Conception et aéronautique.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-robot fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Club ROBOTIQUE ENIT</h6>
+                        <span class="badge bg-secondary">TECH</span>
+                        <p class="small text-muted mt-2">Robotique et nouvelles technologies.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fab fa-microsoft fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Club ENIT.net</h6>
+                        <span class="badge bg-secondary">TECH</span>
+                        <p class="small text-muted mt-2">Technologies Microsoft.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-code fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Club G²FOSS</h6>
+                        <span class="badge bg-secondary">TECH</span>
+                        <p class="small text-muted mt-2">Logiciels libres et open source.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-microchip fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">FabLab ENIT</h6>
+                        <span class="badge bg-secondary">TECH</span>
+                        <p class="small text-muted mt-2">Culture DIY et fabrication numérique.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-plug fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">IEEE ENIT SB</h6>
+                        <span class="badge bg-success">PROFESSIONNEL</span>
+                        <p class="small text-muted mt-2">Branche étudiante IEEE pour le réseautage technique.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-handshake fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Enactus ENIT</h6>
+                        <span class="badge bg-success">PROFESSIONNEL</span>
+                        <p class="small text-muted mt-2">Entrepreneuriat social et développement communautaire.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-briefcase fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">Junior ENIT</h6>
+                        <span class="badge bg-success">PROFESSIONNEL</span>
+                        <p class="small text-muted mt-2">Junior-Entreprise pour l'insertion professionnelle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

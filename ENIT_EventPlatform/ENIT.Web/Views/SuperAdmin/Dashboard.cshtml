@@ -1,0 +1,343 @@
+﻿@model IEnumerable<ENIT_EventPlatform.Models.Event>
+@using ENIT_EventPlatform.Enums
+@{
+    ViewData["Title"] = "Super Administration";
+    var departments = ViewBag.Departments as List<ENIT_EventPlatform.Models.Department>;
+    var totalParticipants = ViewBag.TotalParticipants ?? 0;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #0f2b4f 100%);
+            padding: 2rem;
+            border-radius: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-title {
+            color: #fff;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .admin-dept-badge {
+            background: rgba(255,92,122,0.2);
+            color: #FF5C7A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .btn-cyan {
+            background: #00C2FF;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-cyan:hover {
+            background: #0099cc;
+            color: #fff;
+        }
+        .btn-refresh {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-refresh:hover {
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f7;
+        }
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .stat-card-icon.cyan { background: rgba(0,194,255,0.1); color: #00C2FF; }
+        .stat-card-icon.success { background: rgba(0,196,140,0.1); color: #00C48C; }
+        .stat-card-icon.navy { background: rgba(30,60,114,0.1); color: #1e3c72; }
+        .stat-card-icon.warning { background: rgba(255,159,67,0.1); color: #FF9F43; }
+        .stat-card-value { font-size: 1.5rem; font-weight: 700; display: block; }
+        .stat-card-label { font-size: 0.75rem; color: #6c757d; }
+        .table-modern {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-modern th,
+        .table-modern td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .table-modern th {
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .participant-count {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .participant-total {
+            color: #00C48C;
+        }
+        .progress-bar-custom {
+            height: 4px;
+            background: #eef2f7;
+            border-radius: 2px;
+            margin-top: 6px;
+            width: 100px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: #00C2FF;
+            transition: width 0.3s ease;
+        }
+        .progress-fill.full {
+            background: #FF5C7A;
+        }
+        .progress-fill.high {
+            background: #FF9F43;
+        }
+        .badge-status {
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .badge-upcoming { background: rgba(0,194,255,0.1); color: #00C2FF; }
+        .badge-ongoing { background: rgba(255,159,67,0.1); color: #FF9F43; }
+        .badge-past { background: rgba(108,117,125,0.1); color: #6c757d; }
+    </style>
+</head>
+<body>
+
+<div style="background:#f8fafc;min-height:calc(100vh - 62px);">
+
+    <!-- Header -->
+    <div class="admin-header">
+        <div>
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.2rem;">
+                <h1 class="admin-title">Super Administration</h1>
+                <span class="admin-dept-badge">
+                    <i class="fas fa-crown fa-xs"></i> Super Admin
+                </span>
+            </div>
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin:0;">
+                Gestion centralisée de tous les départements et événements
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="RefreshParticipants" class="btn-refresh">
+                <i class="fas fa-sync-alt"></i> Rafraîchir
+            </a>
+            <a asp-action="CreateEvent" class="btn-cyan">
+                <i class="fas fa-plus"></i> Nouvel événement
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="container-fluid px-4 py-4">
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon cyan"><i class="fas fa-calendar-alt"></i></div>
+                    <div>
+                        <span class="stat-card-value">@Model.Count()</span>
+                        <span class="stat-card-label">Total événements</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon success"><i class="fas fa-building"></i></div>
+                    <div>
+                        <span class="stat-card-value">@(departments?.Count() ?? 0)</span>
+                        <span class="stat-card-label">Départements</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon navy"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <span class="stat-card-value">@Model.Count(e => e.StartDate > DateTime.UtcNow)</span>
+                        <span class="stat-card-label">À venir</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon warning"><i class="fas fa-users"></i></div>
+                    <div>
+                        <span class="stat-card-value participant-total">@totalParticipants</span>
+                        <span class="stat-card-label">Participants total</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Table -->
+        <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+            <div class="card-header" style="background:#fff;border-bottom:1px solid #eef2f7;">
+                <span style="font-weight:700;font-size:0.85rem;">
+                    <i class="fas fa-list me-2" style="color:#6c757d;"></i>
+                    Tous les événements (tous départements)
+                </span>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <div class="table-responsive">
+                    <table class="table-modern">
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Département</th>
+                                <th>Date</th>
+                                <th>Lieu</th>
+                                <th>Participants</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var eventItem in Model)
+                            {
+                                // Calculer le nombre de participants confirmés DIRECTEMENT depuis les registrations
+                                var confirmedCount = eventItem.Registrations?.Count(r => r.Status == RegistrationStatus.Confirmed) ?? 0;
+                                var fillPercent = eventItem.MaxParticipants > 0 ? (confirmedCount * 100 / eventItem.MaxParticipants) : 0;
+                                var progressClass = fillPercent >= 100 ? "full" : (fillPercent >= 80 ? "high" : "");
+                                
+                                // Déterminer le statut de l'événement
+                                string statusClass = "";
+                                string statusText = "";
+                                if (eventItem.StartDate > DateTime.UtcNow)
+                                {
+                                    statusClass = "badge-upcoming";
+                                    statusText = "À venir";
+                                }
+                                else if (eventItem.StartDate <= DateTime.UtcNow && eventItem.EndDate >= DateTime.UtcNow)
+                                {
+                                    statusClass = "badge-ongoing";
+                                    statusText = "En cours";
+                                }
+                                else
+                                {
+                                    statusClass = "badge-past";
+                                    statusText = "Terminé";
+                                }
+                                
+                                <tr>
+                                    <td>
+                                        <div style="font-weight:600;">@eventItem.Title</div>
+                                        @if (!string.IsNullOrEmpty(eventItem.Subtitle))
+                                        {
+                                            <div style="font-size:0.75rem;color:#6c757d;">@eventItem.Subtitle</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span style="background:#1e3c72;color:#00C2FF;font-size:0.7rem;padding:0.2rem 0.5rem;border-radius:5px;">
+                                            @eventItem.Department?.Code
+                                        </span>
+                                    </td>
+                                    <td style="font-size:0.85rem;">@eventItem.StartDate.ToString("dd/MM/yyyy")</td>
+                                    <td style="font-size:0.85rem;">@eventItem.Location</td>
+                                    <td>
+                                        <div>
+                                            <span class="participant-count @(fillPercent >= 100 ? "text-danger" : "")">
+                                                @confirmedCount
+                                            </span>
+                                            <span style="color:#6c757d;"> / @eventItem.MaxParticipants</span>
+                                        </div>
+                                        <div class="progress-bar-custom">
+                                            <div class="progress-fill @progressClass" style="width: @Math.Min(fillPercent, 100)%;"></div>
+                                        </div>
+                                        <div style="font-size:0.7rem;color:#6c757d;margin-top:2px;">
+                                            @fillPercent% rempli
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-status @statusClass">@statusText</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a asp-action="EventRegistrations" asp-route-id="@eventItem.Id" class="btn btn-sm btn-info" title="Voir les inscriptions">
+                                                <i class="fas fa-users"></i>
+                                            </a>
+                                            <a asp-action="EditEvent" asp-route-id="@eventItem.Id" class="btn btn-sm btn-warning" title="Modifier">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button onclick="deleteEvent(@eventItem.Id)" class="btn btn-sm btn-danger" title="Supprimer">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @if (!Model.Any())
+            {
+                <div style="padding:3rem;text-align:center;color:#6c757d;">
+                    <i class="fas fa-calendar-plus fa-2x mb-3" style="opacity:0.3;"></i>
+                    <p>Aucun événement créé pour le moment.</p>
+                    <a asp-action="CreateEvent" class="btn-cyan btn-sm">
+                        <i class="fas fa-plus me-1"></i>Créer le premier événement
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function deleteEvent(id) {
+            if (confirm("Supprimer cet événement définitivement ?")) {
+                $.post('@Url.Action("DeleteEvent")', { id: id }, function(data) {
+                    if (data.success) location.reload();
+                    else alert("Erreur lors de la suppression");
+                });
+            }
+        }
+    </script>
+}
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿@model IEnumerable<ENIT_EventPlatform.Models.Department>
+@{
+    ViewData["Title"] = "Départements";
+}
+
+<div class="container py-5">
+    <h1 class="display-5 text-center mb-5">Nos Départements</h1>
+    <div class="row g-4">
+        @foreach (var dept in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="@dept.IconClass fa-3x text-primary mb-3"></i>
+                        <h3>@dept.Name</h3>
+                        <p class="text-muted">@dept.Description</p>
+                        <span class="badge bg-primary fs-6 p-2">@dept.Code</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

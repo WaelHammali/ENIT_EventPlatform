@@ -1,0 +1,261 @@
+﻿@model ENIT_EventPlatform.Models.Event
+@using ENIT_EventPlatform.Enums
+@{
+    ViewData["Title"] = "Inscriptions - " + Model.Title;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+            body {
+                background: #f8fafc;
+                font-family: 'Inter', system-ui, sans-serif;
+            }
+
+            .container-custom {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            .card-custom {
+                background: #fff;
+                border-radius: 16px;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+                overflow: hidden;
+            }
+
+            .card-header-custom {
+                background: #fff;
+                border-bottom: 1px solid #eef2f7;
+                padding: 1.25rem 1.5rem;
+            }
+
+            .card-body-custom {
+                padding: 0;
+            }
+
+            .card-footer-custom {
+                background: #fff;
+                border-top: 1px solid #eef2f7;
+                padding: 1rem 1.5rem;
+            }
+
+            .btn-back {
+                background: #6c757d;
+                color: #fff;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+                .btn-back:hover {
+                    background: #5a6268;
+                    color: #fff;
+                }
+
+            .table-custom {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+                .table-custom th,
+                .table-custom td {
+                    padding: 0.75rem 1rem;
+                    text-align: left;
+                    border-bottom: 1px solid #eef2f7;
+                }
+
+                .table-custom th {
+                    background: #f8fafc;
+                    font-weight: 600;
+                    font-size: 0.75rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                    color: #6c757d;
+                }
+
+            .badge-confirmed {
+                background: rgba(0,196,140,0.1);
+                color: #00C48C;
+                padding: 0.2rem 0.6rem;
+                border-radius: 20px;
+                font-size: 0.7rem;
+                font-weight: 600;
+            }
+
+            .badge-waitlist {
+                background: rgba(255,159,67,0.1);
+                color: #FF9F43;
+                padding: 0.2rem 0.6rem;
+                border-radius: 20px;
+                font-size: 0.7rem;
+                font-weight: 600;
+            }
+
+            .badge-pending {
+                background: rgba(108,117,125,0.1);
+                color: #6c757d;
+                padding: 0.2rem 0.6rem;
+                border-radius: 20px;
+                font-size: 0.7rem;
+                font-weight: 600;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 3rem;
+                color: #6c757d;
+            }
+
+                .empty-state i {
+                    font-size: 2rem;
+                    margin-bottom: 1rem;
+                    opacity: 0.3;
+                }
+
+            .event-title {
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin: 0;
+                color: #1e3c72;
+            }
+
+            .event-subtitle {
+                margin: 0;
+                color: #6c757d;
+                font-size: 0.85rem;
+            }
+
+            .stats-badge {
+                background: #f8fafc;
+                padding: 0.25rem 0.75rem;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                color: #1e3c72;
+            }
+
+                .stats-badge strong {
+                    color: #00C2FF;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="container-custom">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="SuperAdmin" asp-action="Dashboard" style="text-decoration:none;color:#6c757d;">
+                        Super Admin
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" style="color:#1e3c72;">
+                    Inscriptions
+                </li>
+            </ol>
+        </nav>
+
+        <!-- Main Card -->
+        <div class="card-custom">
+            <div class="card-header-custom">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                    <div>
+                        <h1 class="event-title">@Model.Title</h1>
+                        @if (!string.IsNullOrEmpty(Model.Subtitle))
+                        {
+                            <p class="event-subtitle">@Model.Subtitle</p>
+                        }
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="stats-badge">
+                            <i class="fas fa-users"></i>
+                            <strong>@(Model.Registrations?.Count(r => r.Status == RegistrationStatus.Confirmed) ?? 0)</strong> / @Model.MaxParticipants confirmés
+                        </span>
+                        <span class="stats-badge">
+                            <i class="fas fa-building"></i>
+                            <strong>@Model.Department?.Code</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body-custom">
+                @if (Model.Registrations != null && Model.Registrations.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Email</th>
+                                    <th>N° étudiant</th>
+                                    <th>Département</th>
+                                    <th>Date d'inscription</th>
+                                    <th>Statut</th>
+                                </thead>
+                                <tbody>
+                                    @foreach (var reg in Model.Registrations.OrderByDescending(r => r.RegisteredAt))
+                                    {
+                                        <tr>
+                                            <td style="font-weight:500;">@(reg.User?.FullName ?? "N/A")</td>
+                                            <td>@(reg.User?.Email ?? "N/A")</td>
+                                            <td>@(reg.User?.StudentId ?? "N/A")</td>
+                                            <td>
+                                                <span style="background:#1e3c72;color:#00C2FF;font-size:0.7rem;padding:0.2rem 0.5rem;border-radius:5px;">
+                                                    @(reg.User?.Department?.Code ?? "N/A")
+                                                </span>
+                                            </td>
+                                            <td style="font-size:0.85rem;">@reg.RegisteredAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                @if (reg.Status == RegistrationStatus.Confirmed)
+                                                {
+                                                    <span class="badge-confirmed">
+                                                        <i class="fas fa-check-circle fa-xs"></i> Confirmé
+                                                    </span>
+                                                }
+                                                else if (reg.Status == RegistrationStatus.Waitlisted)
+                                                {
+                                                    <span class="badge-waitlist">
+                                                        <i class="fas fa-clock fa-xs"></i> Liste d'attente
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge-pending">
+                                                        <i class="fas fa-hourglass-half fa-xs"></i> @reg.Status
+                                                    </span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+            else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-user-friends"></i>
+                            <p>Aucune inscription pour cet événement pour le moment.</p>
+                            <p style="font-size:0.8rem;">Les étudiants pourront s'inscrire une fois l'événement publié.</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer-custom">
+                    <a asp-action="Dashboard" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Retour au tableau de bord
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

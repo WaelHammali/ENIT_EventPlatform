@@ -1,0 +1,115 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Connexion";
+    Layout = null; /* Full-screen auth layout, no navbar */
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion — ENIT</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body style="margin:0;padding:0;">
+
+    <div class="auth-wrapper">
+
+        <!-- Left: Visual panel -->
+        <div class="auth-visual">
+            <!-- Decorative orb -->
+            <div style="position:absolute;top:-100px;right:-100px;width:350px;height:350px;background:radial-gradient(circle,rgba(0,194,255,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:-80px;left:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(0,194,255,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+
+            <div class="auth-visual-content">
+                <div class="auth-visual-logo">ENIT<span>.</span></div>
+                <p class="auth-visual-tagline">École Nationale d'Ingénieurs de Tunis</p>
+                <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;text-align:left;max-width:280px;">
+                    <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.65);font-size:0.85rem;">
+                        <span style="width:32px;height:32px;background:rgba(0,194,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#00C2FF;flex-shrink:0;">
+                            <i class="fas fa-calendar-alt fa-xs"></i>
+                        </span>
+                        Accédez à vos événements de département
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.65);font-size:0.85rem;">
+                        <span style="width:32px;height:32px;background:rgba(0,194,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#00C2FF;flex-shrink:0;">
+                            <i class="fas fa-check-circle fa-xs"></i>
+                        </span>
+                        Gérez vos inscriptions en un clic
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.65);font-size:0.85rem;">
+                        <span style="width:32px;height:32px;background:rgba(0,194,255,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#00C2FF;flex-shrink:0;">
+                            <i class="fas fa-globe fa-xs"></i>
+                        </span>
+                        Découvrez la vie inter-départements
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form panel -->
+        <div class="auth-form-wrapper">
+            <div class="auth-form-inner">
+
+                <!-- Back to home -->
+                <a href="/" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color 0.2s;" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--text-muted)'">
+                    <i class="fas fa-arrow-left fa-xs"></i> Retour à l'accueil
+                </a>
+
+                <h1 class="auth-form-title">Bon retour 👋</h1>
+                <p class="auth-form-sub">Connectez-vous à votre espace étudiant ENIT</p>
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                <form id="account" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Adresse email</label>
+                        <div style="position:relative;">
+                            <span style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <input asp-for="Input.Email" class="form-control" style="padding-left:2.25rem;" autocomplete="username" placeholder="prenom.nom@enit.utm.tn" />
+                        </div>
+                        <span asp-validation-for="Input.Email" class="text-danger" style="font-size:0.78rem;"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label class="form-label mb-0">Mot de passe</label>
+                            <a asp-page="./ForgotPassword" style="font-size:0.78rem;color:var(--cyan-dim);text-decoration:none;">
+                                Mot de passe oublié ?
+                            </a>
+                        </div>
+                        <div style="position:relative;margin-top:0.4rem;">
+                            <span style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input asp-for="Input.Password" class="form-control" style="padding-left:2.25rem;" autocomplete="current-password" placeholder="••••••••" />
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger" style="font-size:0.78rem;"></span>
+                    </div>
+
+                    <button id="login-submit" type="submit" class="btn btn-cyan w-100" style="padding:0.75rem;">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                    </button>
+                </form>
+
+                <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:1.75rem;">
+                    Pas encore de compte ?
+                    <a asp-page="./Register" style="color:var(--navy);font-weight:600;text-decoration:none;">S'inscrire</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

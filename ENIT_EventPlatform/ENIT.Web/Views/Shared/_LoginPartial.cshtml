@@ -1,0 +1,65 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ENIT_EventPlatform.Models
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center gap-1">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                   href="#" role="button" data-bs-toggle="dropdown">
+                <!-- Avatar initials -->
+                <span style="width:30px;height:30px;background:rgba(0,194,255,0.2);border:1px solid rgba(0,194,255,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:#00C2FF;flex-shrink:0;">
+                    @(user?.FirstName?.Substring(0, 1).ToUpper())@(user?.LastName?.Substring(0, 1).ToUpper())
+                </span>
+                <span class="d-none d-md-inline" style="font-size:0.875rem;">
+                    @user?.FirstName @user?.LastName
+                </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end mt-1">
+                <li>
+                    <div style="padding:0.5rem 0.75rem 0.25rem;font-size:0.75rem;color:rgba(255,255,255,0.4);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">
+                        Mon compte
+                    </div>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+                        <i class="fas fa-user-circle fa-fw me-2" style="color:#00C2FF;opacity:0.7;"></i>
+                        Mon profil
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="@Url.Action("Dashboard", "Home")">
+                        <i class="fas fa-th-large fa-fw me-2" style="color:#00C2FF;opacity:0.7;"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                    <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                        <button type="submit" class="dropdown-item" style="color:rgba(255,92,122,0.9);">
+                            <i class="fas fa-sign-out-alt fa-fw me-2"></i>
+                            Déconnexion
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">
+                Se connecter
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link btn-nav-register" asp-area="Identity" asp-page="/Account/Register">
+                S'inscrire
+            </a>
+        </li>
+    }
+</ul>

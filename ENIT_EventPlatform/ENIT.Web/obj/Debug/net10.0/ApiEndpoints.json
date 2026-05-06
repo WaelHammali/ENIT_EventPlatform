@@ -1,0 +1,44 @@
+[
+  {
+    "ContainingType": "ENIT_EventPlatform.Controllers.ConfirmEmailController",
+    "Method": "CheckEmailStatus",
+    "RelativePath": "api/ConfirmEmail/check-status",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "email",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ENIT_EventPlatform.Controllers.ConfirmEmailController",
+    "Method": "ConfirmAllEmails",
+    "RelativePath": "api/ConfirmEmail/confirm-all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ENIT_EventPlatform.Controllers.ConfirmEmailController",
+    "Method": "ConfirmUserByEmail",
+    "RelativePath": "api/ConfirmEmail/confirm-user",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "email",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
